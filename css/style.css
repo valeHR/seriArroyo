@@ -752,3 +752,56 @@ body {
     margin-left: 0;
 } 
 
+/* ======================== Image Performance Optimizations ======================== */
+.thumb {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+
+.thumb:hover {
+    transform: scale(1.05);
+}
+
+/* Lazy loading images - reduce layout shift */
+img[loading="lazy"] {
+    min-height: 100px;
+    background-color: #f8f9fa;
+}
+
+/* Optimize image rendering */
+img {
+    image-rendering: optimizeQuality;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Reduce visual lag from large images */
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* Performance optimizations for smooth animations */
+* {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+/* Optimize transitions for better performance */
+.navbar, .home-hover, .vision-mision-card {
+    will-change: transform, background-color;
+}
+
+/* Prevent layout thrashing during animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
